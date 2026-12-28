@@ -1,0 +1,357 @@
+<div class="ac-toast ac-preview ac-reveal ac-gold" data-edge="bottom right" style="--ac-primary:#44330a;--ac-primary-rgb:68 51 10;--ac-secondary:#2a1f06;--ac-accent:#ffd700;--ac-accent-rgb:255 215 0;--ac-text:#ffd700;--ac-desc:#daa520;--ac-radius:10px;--ac-icon-radius:50%"><style>
+.ac-toast {
+position: absolute !important;
+left: -6px;
+right: 14px;
+top: 50%;
+translate: 0 -50%;
+translate: 0 round(-50%, 2px);
+margin: 0;
+font-family: "Motiva Sans", "Segoe UI", Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+}
+/* Steam mirrors the popup on the left (left: 0; right: 20px). */
+.ac-toast[data-edge~="mirrored"] { left: 14px; right: -6px; }
+.ac-toast[data-edge~="ingame"] { top: auto; bottom: 58px; translate: none; }
+.ac-toast[data-edge~="ingame"][data-edge~="top"] { top: 38px; bottom: auto; }
+.ac-toast.ac-preview {
+position: relative !important;
+left: auto;
+right: auto;
+top: auto;
+translate: none;
+width: 100%;
+animation: none !important;
+}
+.ac-card {
+position: relative;
+display: flex;
+align-items: center;
+gap: 12px;
+width: 100%;
+min-height: 64px;
+padding: 10px 12px;
+box-sizing: border-box;
+border: 2px solid var(--ac-accent);
+border-radius: var(--ac-radius);
+background: linear-gradient(135deg, var(--ac-primary), var(--ac-secondary));
+box-shadow: 0 0 24px rgb(var(--ac-accent-rgb) / 0.55), 0 0 48px rgb(var(--ac-accent-rgb) / 0.25), 0 6px 18px rgb(0 0 0 / 0.35);
+color: var(--ac-text);
+isolation: isolate;
+}
+.ac-compact .ac-card { min-height: 0; padding: 6px 10px; gap: 10px; }
+.ac-icon {
+position: relative;
+z-index: 1;
+flex: 0 0 48px;
+width: 48px;
+height: 48px;
+border-radius: var(--ac-icon-radius);
+}
+.ac-compact .ac-icon { flex-basis: 40px; width: 40px; height: 40px; }
+.ac-face { height: 100%; border-radius: inherit; }
+.ac-icon img, .ac-icon-fallback {
+display: block;
+width: 100%;
+height: 100%;
+box-sizing: border-box;
+border-radius: inherit;
+object-fit: cover;
+background: rgb(0 0 0 / 0.3);
+border: 2px solid var(--ac-accent); box-shadow: 0 0 8px rgb(var(--ac-accent-rgb) / 0.4);
+}
+/* Shown when the image fails (offline): opaque, or the scene behind
+shows through and the badge floats over it. */
+.ac-icon-fallback {
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--ac-accent);
+background: #15161a;
+background: color-mix(in srgb, var(--ac-primary) 35%, #0b0c10);
+}
+.ac-icon-fallback svg { width: 60%; height: 60%; fill: currentColor; }
+.ac-ring {
+position: absolute;
+inset: -4px;
+border-radius: calc(var(--ac-icon-radius) + 4px);
+padding: 2px;
+opacity: 0;
+pointer-events: none;
+-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+-webkit-mask-composite: xor;
+mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+mask-composite: exclude;
+}
+/* The light turns inside the still ring, so square and rounded icons get
+it traced side by side rather than a spinning frame. */
+.ac-ring::before {
+content: "";
+position: absolute;
+inset: -25%;
+background: var(--ac-ring-light, none);
+}
+.ac-text {
+position: relative;
+z-index: 1;
+flex: 1 1 auto;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+.ac-decoration-space .ac-title,
+.ac-decoration-space .ac-desc,
+.ac-decoration-space .ac-progress { padding-right: 34px; }
+.ac-eyebrow {
+display: flex;
+align-items: center;
+gap: 6px;
+min-width: 0;
+font-size: 10px;
+line-height: 12px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--ac-accent);
+}
+.ac-eyebrow svg {
+flex: 0 0 auto;
+width: 12px;
+height: 12px;
+fill: currentColor;
+}
+.ac-eyebrow-label {
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.ac-pill {
+margin-left: auto;
+flex: 0 0 auto;
+padding: 1px 6px;
+border-radius: 999px;
+font-size: 9px;
+line-height: 12px;
+letter-spacing: 0.06em;
+white-space: nowrap;
+background: rgb(var(--ac-accent-rgb) / 0.18);
+color: var(--ac-accent);
+}
+.ac-pill.ac-pct {
+padding: 0;
+background: none;
+color: var(--ac-desc);
+opacity: 0.85;
+}
+.ac-title {
+font-size: 14px;
+line-height: 17px;
+font-weight: 600;
+color: var(--ac-text);
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.ac-desc {
+font-size: 11px;
+line-height: 14px;
+color: var(--ac-desc);
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+.ac-compact .ac-desc { -webkit-line-clamp: 1; }
+.ac-progress {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 11px;
+line-height: 14px;
+color: var(--ac-desc);
+}
+.ac-bar {
+flex: 1 1 auto;
+height: 6px;
+border-radius: 3px;
+background: rgb(var(--ac-accent-rgb) / 0.22);
+overflow: hidden;
+}
+.ac-fill {
+height: 100%;
+border-radius: inherit;
+background: var(--ac-accent);
+transform-origin: left;
+}
+.ac-count { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+/* A custom layout places each part itself (inline left/top/size). */
+.ac-free .ac-card { display: block; min-height: 0; padding: 0; }
+.ac-free .ac-icon, .ac-free .ac-text > * { position: absolute; }
+.ac-free .ac-text { position: absolute; inset: 0; display: block; }
+.ac-free .ac-text > * { box-sizing: border-box; }
+.ac-free .ac-badge svg { width: 100%; height: 100%; }
+.ac-free .ac-pill { font-size: 0.9em; line-height: inherit; }
+/* Drawn at the live width, then zoomed to the space it has. */
+.ac-preview.ac-free { width: 292px; }
+.ac-card::after {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 2;
+border-radius: inherit;
+pointer-events: none;
+opacity: 0;
+background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+background-size: 300% 100%;
+background-repeat: no-repeat;
+}
+.ac-toast {
+--ac-disc-x: 38px;
+--ac-disc-y: 50%;
+--ac-disc-r: 32px;
+--ac-fall: 18px;
+--ac-side: 1;
+--ac-dx: 1;
+--ac-dy: 0;
+}
+.ac-toast.ac-compact { --ac-disc-x: 32px; --ac-disc-r: 26px; --ac-fall: 6px; }
+.ac-toast[data-edge~="top"] { --ac-side: -1; }
+.ac-toast[data-edge~="left"] { --ac-dx: -1; }
+.ac-toast[data-edge~="center"] { --ac-dx: 0; --ac-dy: var(--ac-side); }
+@keyframes ac-fade-in { from { opacity: 0; } }
+.ac-toast {
+--ac-tier: #ffd700;
+--ac-tier-rgb: 255 215 0;
+--ac-tier-light: #fff4b0;
+--ac-tier-dark: #a87b00;
+}
+.ac-toast .ac-pill { background: rgb(var(--ac-tier-rgb) / 0.18); }
+.ac-toast .ac-pill, .ac-toast .ac-eyebrow {
+color: var(--ac-tier);
+}
+.ac-toast .ac-icon img, .ac-toast .ac-icon-fallback { border-color: var(--ac-tier); }
+.ac-trophy {
+position: absolute;
+inset: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+box-sizing: border-box;
+border: 2px solid var(--ac-tier);
+border-radius: inherit;
+background: #15161a;
+background: radial-gradient(
+circle at 50% 15%,
+color-mix(in srgb, var(--ac-tier) 55%, #000),
+color-mix(in srgb, var(--ac-tier) 26%, #000) 55%,
+color-mix(in srgb, var(--ac-tier) 10%, #000)
+);
+}
+.ac-trophy svg { width: 70%; height: 70%; overflow: visible; }
+.ac-icon .ac-trophy img {
+width: 74%;
+height: 74%;
+border: 0;
+border-radius: 0;
+box-shadow: none;
+background: none;
+object-fit: contain;
+}
+.ac-t-base { fill: var(--ac-tier); }
+.ac-t-light { fill: var(--ac-tier-light); }
+.ac-t-dark { fill: var(--ac-tier-dark); }
+.ac-t-shade { fill: var(--ac-tier-dark); opacity: 0.35; }
+.ac-t-handle, .ac-t-shine { fill: none; stroke-linecap: round; }
+.ac-t-handle { stroke: var(--ac-tier-dark); stroke-width: 4.5; }
+.ac-t-shine { stroke: var(--ac-tier-light); stroke-width: 2.4; opacity: 0.85; }
+.ac-t-star { stroke: var(--ac-tier-dark); stroke-width: 0.8; }
+/* Each sparkle is its own layer over the cup, scaled about its centre. */
+.ac-glint {
+position: absolute;
+width: 70%;
+height: 70%;
+fill: #fff;
+transform-origin: 79.7% 10.9%;
+}
+.ac-trophy .ac-glint svg { width: 100%; height: 100%; }
+.ac-glint-2 { transform-origin: 14.1% 31.3%; }
+.ac-glint-3 { transform-origin: 85.9% 68.8%; }
+.ac-glint-more { display: none; }
+.ac-gold .ac-ring {
+opacity: 1;
+--ac-ring-light: conic-gradient(from 0deg, transparent 0 55%, #FFD700 80%, transparent 100%);
+}
+.ac-gold .ac-card {
+box-shadow: 0 0 14px rgb(255 215 0 / 0.5), 0 0 30px rgb(255 165 0 / 0.2), 0 6px 18px rgb(0 0 0 / 0.35);
+}
+.ac-gold .ac-card::before {
+content: "";
+position: absolute;
+inset: -2px;
+z-index: -1;
+border-radius: inherit;
+pointer-events: none;
+opacity: 0;
+box-shadow: 0 0 22px rgb(255 215 0 / 0.75), 0 0 48px rgb(255 165 0 / 0.4);
+animation: ac-pulse 2.5s ease-in-out 900ms infinite;
+}
+@keyframes ac-pulse { 50% { opacity: 1; } }
+.ac-reveal { --ac-icon-size: 48px; }
+.ac-reveal.ac-compact { --ac-icon-size: 40px; }
+.ac-reveal-fx {
+position: absolute;
+left: 0;
+top: 0;
+width: var(--ac-icon-size);
+height: var(--ac-icon-size);
+border-radius: inherit;
+overflow: hidden;
+opacity: 0;
+pointer-events: none;
+}
+.ac-reveal-fx i { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+@media (prefers-reduced-motion: no-preference) {
+.ac-fill {
+animation: ac-fill 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both;
+}
+@keyframes ac-fill { from { transform: scaleX(0); } }
+@keyframes ac-spin { to { transform: rotate(1turn); } }
+.ac-card::after {
+animation: ac-shine 1100ms ease-in-out 300ms 2 both;
+}
+@keyframes ac-shine {
+0%   { background-position: 150% 0; opacity: 0; }
+15%  { opacity: 1; }
+85%  { opacity: 1; }
+100% { background-position: -150% 0; opacity: 0; }
+}
+.ac-card { animation: ac-fade-in 140ms ease-out both, ac-in-pop 860ms linear(0, 0.033, 0.118, 0.239, 0.379, 0.525, 0.666, 0.796, 0.907, 0.998, 1.068, 1.117, 1.147, 1.161, 1.162, 1.152, 1.135, 1.114, 1.09, 1.067, 1.044, 1.024, 1.008, 0.995, 0.985, 0.978, 0.975, 0.973, 0.974, 0.976, 0.98, 0.983, 0.987, 0.991, 0.994, 0.997, 1, 1.002, 1.003, 1.004, 1.004, 1.004, 1.004, 1.004, 1.003, 1.002, 1.002, 1.001, 1) both; }
+@keyframes ac-in-pop { from { scale: 0.5; } to { scale: 1; } }
+.ac-toast:not(.ac-preview) {  animation: ac-out-pop 220ms cubic-bezier(0.4, 0, 1, 1) var(--toast-duration, 6000ms) forwards !important; }
+@keyframes ac-out-pop {
+to { transform: scale(0.82); opacity: 0; }
+}
+.ac-glint { animation: ac-glint 2.4s ease-in-out infinite; }
+@keyframes ac-glint {
+0%, 100% { opacity: 0.35; scale: 0.5; }
+50% { opacity: 1; scale: 1; }
+} .ac-gold .ac-ring::before { animation: ac-spin 2.6s linear infinite; }
+.ac-reveal .ac-face, .ac-reveal .ac-trophy { backface-visibility: hidden; }
+.ac-reveal .ac-face { animation: ac-face-out-180 700ms cubic-bezier(0.45, 0, 0.2, 1) 1150ms both; }
+.ac-reveal .ac-trophy { animation: ac-face-in-180 700ms cubic-bezier(0.45, 0, 0.2, 1) 1150ms both; }
+@keyframes ac-face-out-180 {
+from { transform: perspective(300px) rotateY(0deg); }
+to   { transform: perspective(300px) rotateY(180deg); }
+}
+@keyframes ac-face-in-180 {
+from { transform: perspective(300px) rotateY(-180deg); }
+to   { transform: perspective(300px) rotateY(0deg); }
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.ac-card { animation: ac-fade-in 200ms ease-out both; }
+.ac-toast:not(.ac-preview) {  animation: ac-rm-out 250ms ease-out var(--toast-duration, 6000ms) forwards !important; }
+@keyframes ac-rm-out { to { opacity: 0; } }
+.ac-reveal .ac-trophy { animation: ac-fade-in 300ms ease-out 1350ms both; }
+}</style><div class="ac-card ac-in-pop"><div class="ac-icon"><div class="ac-face"><img src="__ICON__" alt=""/></div><div class="ac-trophy"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="ac-t-handle" d="M19 14H11V18C11 25 15 30 21 31M45 14H53V18C53 25 49 30 43 31"></path><path class="ac-t-base" d="M17 9H47V20C47 31 40.5 38 32 38C23.5 38 17 31 17 20Z"></path><path class="ac-t-shade" d="M32 9H47V20C47 31 40.5 38 32 38Z"></path><path class="ac-t-shine" d="M22.5 13V20C22.5 26 25 30.5 28 32.5"></path><rect class="ac-t-light" x="15" y="7" width="34" height="3.5" rx="1.75"></rect><path class="ac-t-light ac-t-star" d="M32 15.3L33.53 19.4L37.9 19.58L34.47 22.3L35.64 26.52L32 24.1L28.36 26.52L29.53 22.3L26.1 19.58L30.47 19.4Z"></path><path class="ac-t-dark" d="M29 38H35L34 44H30Z"></path><rect class="ac-t-base" x="24" y="44" width="16" height="4" rx="1"></rect><rect class="ac-t-dark" x="20" y="48" width="24" height="8" rx="2"></rect><rect class="ac-t-light" x="27" y="50.5" width="10" height="3" rx="0.8"></rect></svg><span class="ac-glint" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51 1L52.3 5.7L57 7L52.3 8.3L51 13L49.7 8.3L45 7L49.7 5.7Z"></path></svg></span><span class="ac-glint ac-glint-more ac-glint-2" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 16L9.9 19.1L13 20L9.9 20.9L9 24L8.1 20.9L5 20L8.1 19.1Z"></path></svg></span><span class="ac-glint ac-glint-more ac-glint-3" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M55 40.5L55.8 43.2L58.5 44L55.8 44.8L55 47.5L54.2 44.8L51.5 44L54.2 43.2Z"></path></svg></span></div><span class="ac-reveal-fx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="ac-ring"></div></div><div class="ac-text"><div class="ac-eyebrow"><svg viewBox="6 6 31 48" aria-hidden="true"><path d="M21.5 6L26 10.5H32.5V17L37 21.5L32.5 26V32.5H26L21.5 37L17 32.5H10.5V26L6 21.5L10.5 17V10.5H17ZM28.5 21.5A7 7 0 1 0 14.5 21.5A7 7 0 1 0 28.5 21.5ZM12 38H16L19.5 48H15.5ZM27 38H31L27.5 48H23.5ZM12 51H31L33 54H10Z" fill-rule="evenodd"></path></svg><span class="ac-eyebrow-label">Gold trophy</span><span class="ac-pill">2.6%</span></div><div class="ac-title">The long way round</div><div class="ac-desc">Walk every trail on the map</div></div></div></div>

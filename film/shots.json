@@ -1,0 +1,427 @@
+{
+ "herd": {
+  "day": 365,
+  "seed": 2,
+  "lighting": "day",
+  "from": 45.3,
+  "length": 18.4,
+  "log": true,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ]
+ },
+ "open": {
+  "day": 365,
+  "seed": 3,
+  "lighting": "golden",
+  "from": 12,
+  "length": 9.5,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 2.5,
+    "at": [
+     "Buck",
+     "Doe"
+    ],
+    "off": [
+     0,
+     0.9,
+     -1.5
+    ]
+   },
+   {
+    "t": 6.2,
+    "zoom": 1.0
+   }
+  ]
+ },
+ "grow": {
+  "day": 0,
+  "seed": 3,
+  "from": 3,
+  "length": 23.4,
+  "pace": [
+   [
+    0,
+    2
+   ],
+   [
+    0.66,
+    3
+   ]
+  ],
+  "hours": [
+   6.4,
+   17.4
+  ],
+  "msaa": false,
+  "days": [
+   [
+    0,
+    0
+   ],
+   [
+    0.05,
+    0
+   ],
+   [
+    0.13,
+    3
+   ],
+   [
+    0.29,
+    30
+   ],
+   [
+    0.45,
+    75
+   ],
+   [
+    0.68,
+    180
+   ],
+   [
+    0.92,
+    365
+   ],
+   [
+    1.0,
+    365
+   ]
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ]
+ },
+ "bear": {
+  "day": 365,
+  "seed": 3,
+  "from": 30.2,
+  "length": 7,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 3.0,
+    "at": "Bear",
+    "off": [
+     0.6,
+     -0.4,
+     0.6
+    ]
+   }
+  ]
+ },
+ "salmon": {
+  "day": 365,
+  "seed": 4,
+  "from": 126,
+  "length": 4.6,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 3.2,
+    "at": [
+     -8.2,
+     1.6,
+     -9.0
+    ]
+   }
+  ]
+ },
+ "goats": {
+  "day": 365,
+  "seed": 3,
+  "lighting": "day",
+  "from": 64.6,
+  "length": 5.4,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 3.4,
+    "at": "goat0"
+   }
+  ]
+ },
+ "fawn": {
+  "day": 365,
+  "seed": 3,
+  "lighting": "day",
+  "from": 18.6,
+  "length": 5.5,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 2.6,
+    "at": [
+     "Fawn",
+     "Doe"
+    ],
+    "off": [
+     0,
+     0.6,
+     -0.8
+    ]
+   }
+  ]
+ },
+ "ducks": {
+  "day": 365,
+  "seed": 3,
+  "from": 46,
+  "length": 4.2,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 4.6,
+    "at": [
+     "duck1"
+    ]
+   }
+  ]
+ },
+ "nest": {
+  "day": 372,
+  "seed": 3,
+  "lighting": "day",
+  "from": 14,
+  "length": 4.4,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 10.5,
+    "at": "nest",
+    "off": [
+     0,
+     0.12,
+     0
+    ]
+   }
+  ],
+  "msaa": false
+ },
+ "elk": {
+  "day": 365,
+  "seed": 4,
+  "lighting": "dawn",
+  "from": 20,
+  "length": 4.6,
+  "switch": [
+   {
+    "t": 18.5,
+    "who": "Elk",
+    "start": "bugle",
+    "seconds": 0
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 2.6,
+    "at": "Elk",
+    "off": [
+     -1.0,
+     0.4,
+     0
+    ]
+   }
+  ],
+  "msaa": false
+ },
+ "wind": {
+  "day": 365,
+  "seed": 3,
+  "species": "Cherry",
+  "weather": "wind",
+  "from": 22,
+  "length": 5.0,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ],
+  "msaa": false
+ },
+ "storm": {
+  "day": 365,
+  "seed": 3,
+  "weather": "clear",
+  "from": 20.9,
+  "length": 8.2,
+  "switch": [
+   {
+    "t": 21.4,
+    "weather": "storm"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ],
+  "msaa": false
+ },
+ "rainbow": {
+  "day": 365,
+  "seed": 3,
+  "weather": "rain",
+  "from": 22,
+  "length": 6.6,
+  "switch": [
+   {
+    "t": 22.6,
+    "weather": "clear"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   },
+   {
+    "t": 1.4,
+    "zoom": 1.0
+   },
+   {
+    "t": 4.6,
+    "zoom": 2.7,
+    "at": [
+     -7.6,
+     2.2,
+     -10.0
+    ]
+   }
+  ],
+  "msaa": false
+ },
+ "snow": {
+  "day": 365,
+  "seed": 3,
+  "species": "Pine",
+  "weather": "snow",
+  "from": 40,
+  "length": 5.6,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ],
+  "msaa": false
+ },
+ "dusk": {
+  "day": 365,
+  "seed": 5,
+  "from": 20,
+  "length": 9.4,
+  "pace": 2,
+  "hours": [
+   15.5,
+   22.2
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ],
+  "msaa": false
+ },
+ "stag": {
+  "day": 365,
+  "lighting": "night",
+  "seed": 1,
+  "from": 14,
+  "length": 10.6,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   },
+   {
+    "t": 4.0,
+    "zoom": 1.0
+   },
+   {
+    "t": 7.2,
+    "zoom": 2.2,
+    "at": "stag",
+    "off": [
+     0.6,
+     0.2,
+     0
+    ]
+   }
+  ],
+  "msaa": false
+ },
+ "bearnight": {
+  "day": 365,
+  "lighting": "night",
+  "seed": 3,
+  "from": 139.4,
+  "length": 5.0,
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 2.8,
+    "at": "Bear",
+    "off": [
+     -0.6,
+     -0.3,
+     0
+    ]
+   }
+  ],
+  "msaa": false
+ },
+ "journal": {
+  "day": 365,
+  "seed": 2,
+  "from": 44,
+  "length": 11.0,
+  "panels": true,
+  "lighting": "day",
+  "switch": [
+   {
+    "t": 25,
+    "weather": "snow"
+   },
+   {
+    "t": 31,
+    "weather": "clear"
+   },
+   {
+    "t": 31.5,
+    "lighting": "night"
+   },
+   {
+    "t": 43.9,
+    "panel": "journal"
+   },
+   {
+    "t": 48.0,
+    "panel": "wildlife"
+   },
+   {
+    "t": 51.6,
+    "panel": "source"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0,
+    "zoom": 1.0
+   }
+  ],
+  "msaa": false
+ }
+}
